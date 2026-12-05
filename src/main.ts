@@ -1,13 +1,10 @@
-import { getCardsData, siteConfigByLang, CardItem, SupportedLang } from './cardsData.js';
+import { cardsData, siteConfig, CardItem } from './cardsData.js';
 import { initHangingLamp } from './lamp.js';
 import { buildExcelDashboard } from './excelView.js';
 import { buildPptDashboard } from './pptView.js';
 import { buildAiTrendsDashboard } from './aiTrendsView.js';
 import { buildTradeDashboard } from './tradeView.js';
-
-// 언어 상태 관리
-let currentLang: SupportedLang = 'ko';
-let activeModalItem: CardItem | null = null;
+import { buildSemiconductorDashboard } from './semiconductorView.js';
 
 // DOM 요소 참조
 const mainCardsNav = document.getElementById('main-cards');
@@ -29,14 +26,12 @@ const domParser = new DOMParser();
 
 // 타이틀 설정
 if (siteSub) {
-  siteSub.textContent = siteConfigByLang[currentLang].koreanName;
+  siteSub.textContent = siteConfig.koreanName;
 }
 
 // 모달 열기 함수
 function openModal(item: CardItem) {
   if (!item.modalDetail || !modalOverlay || !modalTitle || !modalSubtitle || !modalDesc || !modalTags) return;
-
-  activeModalItem = item;
 
   modalTitle.textContent = item.modalDetail.title;
   if (item.modalDetail.subtitle) {
@@ -80,6 +75,14 @@ function openModal(item: CardItem) {
       modalCustom.replaceChildren(buildTradeDashboard());
       modalCustom.style.display = 'block';
     }
+  } else if (item.id === 'project-semi') {
+    modalBox?.classList.add('modal-wide');
+    modalDesc.style.display = 'none';
+    modalDesc.textContent = '';
+    if (modalCustom) {
+      modalCustom.replaceChildren(buildSemiconductorDashboard());
+      modalCustom.style.display = 'block';
+    }
   } else {
     modalBox?.classList.remove('modal-wide');
     modalDesc.style.display = 'block';
@@ -111,118 +114,16 @@ function openModal(item: CardItem) {
 // 모달 닫기 함수
 function closeModal() {
   if (!modalOverlay) return;
-  activeModalItem = null;
   modalOverlay.classList.remove('active');
   modalOverlay.setAttribute('aria-hidden', 'true');
 }
 
-// 세련된 토스트 알림 함수
-function showLanguageToast(message: string) {
-  let toast = document.getElementById('lang-toast');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.id = 'lang-toast';
-    toast.className = 'lang-toast';
-    document.body.appendChild(toast);
-  }
-  toast.textContent = message;
-  toast.classList.add('visible');
-
-  clearTimeout((window as any).__toastTimer);
-  (window as any).__toastTimer = setTimeout(() => {
-    toast?.classList.remove('visible');
-  }, 1800);
-}
-
-// 언어 전환(한국어 → 일본어 → 영어 → 한국어) 3단 순환 토글 함수
-function toggleLanguage() {
-  const langOrder: Record<SupportedLang, SupportedLang> = {
-    ko: 'ja',
-    ja: 'en',
-    en: 'ko'
-  };
-  currentLang = langOrder[currentLang];
-  document.documentElement.lang = currentLang;
-
-  // 1. 웹 브라우저 탭 타이틀 & 서브 문구
-  const siteTitles: Record<SupportedLang, string> = {
-    ko: 'myhub · 포트폴리오 & 채널',
-    ja: 'myhub · ポートフォリオ & チャンネル',
-    en: 'myhub · Portfolio & Channels'
-  };
-  document.title = siteTitles[currentLang];
-  if (siteSub) {
-    siteSub.textContent = siteConfigByLang[currentLang].koreanName;
-  }
-
-  // 2. 상단 백열등 툴팁 & 접근성 라벨
-  const lampBulb = document.getElementById('lamp-bulb');
-  if (lampBulb) {
-    const lampTexts: Record<SupportedLang, string> = {
-      ko: '백열등 (클릭하여 켜기/끄기)',
-      ja: '白熱電球 (クリックして点灯/消灯)',
-      en: 'Hanging Lamp (Click to turn On/Off)'
-    };
-    lampBulb.setAttribute('aria-label', lampTexts[currentLang]);
-    lampBulb.setAttribute('title', lampTexts[currentLang]);
-  }
-
-  // 3. 모달 닫기 버튼 라벨
-  if (modalClose) {
-    const closeTexts: Record<SupportedLang, string> = {
-      ko: '닫기',
-      ja: '閉じる',
-      en: 'Close'
-    };
-    modalClose.setAttribute('aria-label', closeTexts[currentLang]);
-  }
-
-  // 4. 네비게이션 접근성 라벨
-  if (mainCardsNav) {
-    const mainNavTexts: Record<SupportedLang, string> = {
-      ko: '주요 프로젝트 및 채널',
-      ja: '主要プロジェクト＆チャンネル',
-      en: 'Core Projects & Channels'
-    };
-    mainCardsNav.setAttribute('aria-label', mainNavTexts[currentLang]);
-  }
-  if (projectCardsNav) {
-    const projectNavTexts: Record<SupportedLang, string> = {
-      ko: '작업물 및 리소스',
-      ja: '成果物＆リソース',
-      en: 'Works & Resources'
-    };
-    projectCardsNav.setAttribute('aria-label', projectNavTexts[currentLang]);
-  }
-
-  // 5. 카드 목록 재렌더링
-  renderCards();
-
-  // 6. 현재 열린 모달이 있다면 내용 즉시 갱신
-  if (activeModalItem) {
-    const currentCards = getCardsData(currentLang);
-    const updatedItem = currentCards.find((c) => c.id === activeModalItem!.id);
-    if (updatedItem && updatedItem.modalDetail) {
-      openModal(updatedItem);
-    }
-  }
-
-  // 7. 토스트 피드백 표시
-  const toastMessages: Record<SupportedLang, string> = {
-    ko: '🇰🇷 한국어로 전환되었습니다',
-    ja: '🇯🇵 日本語に切り替えました',
-    en: '🇺🇸 Switched to English'
-  };
-  showLanguageToast(toastMessages[currentLang]);
-}
-
 // 카드 렌더링 함수 (DOM API 안전 생성)
 function createCardElement(item: CardItem): HTMLElement {
-  const isTranslatorBtn = item.id === 'project-translator';
-  const isLink = Boolean(item.href && item.href !== '#' && item.href !== '' && !isTranslatorBtn);
+  const isLink = Boolean(item.href && item.href !== '#' && item.href !== '');
   const hasModal = Boolean(item.modalDetail);
-  const cardElement = document.createElement(isLink || hasModal || isTranslatorBtn ? 'a' : 'div');
-  cardElement.className = `card ${item.id}${item.slot ? ` slot-${item.slot}` : ''}${!isLink && !hasModal && !isTranslatorBtn ? ' is-static' : ''}`;
+  const cardElement = document.createElement(isLink || hasModal ? 'a' : 'div');
+  cardElement.className = `card ${item.id}${item.slot ? ` slot-${item.slot}` : ''}${!isLink && !hasModal ? ' is-static' : ''}`;
 
   if (isLink) {
     cardElement.setAttribute('href', item.href);
@@ -230,8 +131,10 @@ function createCardElement(item: CardItem): HTMLElement {
       cardElement.setAttribute('target', '_blank');
       cardElement.setAttribute('rel', 'noopener noreferrer');
     }
-  } else if (hasModal || isTranslatorBtn) {
+  } else if (hasModal) {
     cardElement.setAttribute('href', item.href || `#${item.id}`);
+  } else if (!item.iconContent) {
+    cardElement.setAttribute('aria-hidden', 'true');
   }
 
   if (item.tooltip) {
@@ -248,18 +151,18 @@ function createCardElement(item: CardItem): HTMLElement {
 
   // 내부 시각 요소 (아이콘 / 이모티콘) 생성
   let visualElement: HTMLElement | SVGElement | null = null;
-  if (item.type === 'svg') {
+  if (item.type === 'svg' && item.iconContent) {
     const parsedDoc = domParser.parseFromString(item.iconContent, 'text/html');
     const svgElement = parsedDoc.querySelector('svg');
     if (svgElement) {
       visualElement = document.importNode(svgElement, true);
     }
-  } else if (item.type === 'emoji') {
+  } else if (item.type === 'emoji' && item.iconContent) {
     const emojiSpan = document.createElement('span');
     emojiSpan.className = 'card-emoji-icon';
     emojiSpan.textContent = item.iconContent;
     visualElement = emojiSpan;
-  } else if (item.type === 'text') {
+  } else if (item.type === 'text' && item.iconContent) {
     const textSpan = document.createElement('span');
     textSpan.className = 'font-icon';
     textSpan.textContent = item.iconContent;
@@ -292,14 +195,8 @@ function createCardElement(item: CardItem): HTMLElement {
     cardElement.appendChild(tooltipSpan);
   }
 
-  // 번역기 버튼 클릭 시 언어 전환 토글
-  if (isTranslatorBtn) {
-    cardElement.addEventListener('click', (e) => {
-      e.preventDefault();
-      toggleLanguage();
-    });
-  } else if (item.modalDetail) {
-    // 모달 연동이 있는 경우 클릭 이벤트 가로채기
+  // 모달 연동이 있는 경우 클릭 이벤트 가로채기
+  if (item.modalDetail) {
     cardElement.addEventListener('click', (e) => {
       e.preventDefault();
       openModal(item);
@@ -316,9 +213,8 @@ function renderCards() {
   mainCardsNav.replaceChildren();
   projectCardsNav.replaceChildren();
 
-  const currentCards = getCardsData(currentLang);
-  const mainItems = currentCards.filter((c) => c.category === 'main');
-  const projectItems = currentCards.filter((c) => c.category === 'project');
+  const mainItems = cardsData.filter((c) => c.category === 'main');
+  const projectItems = cardsData.filter((c) => c.category === 'project');
 
   for (const item of mainItems) {
     mainCardsNav.appendChild(createCardElement(item));
@@ -355,9 +251,8 @@ initHangingLamp();
 // URL 해시 기반 자동 모달 오픈 지원 (#ai, #excel, #ppt, #profile)
 function handleHashRoute() {
   const hash = window.location.hash;
-  if (!hash || hash === '#translate') return;
-  const currentCards = getCardsData(currentLang);
-  const targetCard = currentCards.find((c) => c.href === hash || `#${c.id}` === hash);
+  if (!hash) return;
+  const targetCard = cardsData.find((c) => c.href === hash || `#${c.id}` === hash);
   if (targetCard && targetCard.modalDetail) {
     openModal(targetCard);
   }

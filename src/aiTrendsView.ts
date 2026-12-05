@@ -1,7 +1,7 @@
 /**
- * AI 최신 동향 · 최신 모델 카드뉴스 (2026년 9월 최신 동향 10선)
- * - 1~5번: 2026년 9월 최신 프론티어 모델 & 안전성/에이전트 패러다임
- * - 6~10번: 차세대 오픈소스(MiMo) · 스마트글래스 · 온디바이스(RTX Spark, Apple) · 거버넌스 규제
+ * AI 최신 동향 · 최신 모델 카드뉴스 (2026년 10월 말~12월 초 최신 동향 10선)
+ * - 1~5번: 2026년 12월 최신 생태계(xAI Grok, Dumfries 원칙, DeepSeek 리스크 정책, PQC·EU AI Act) & Gemini 4 Neon/Hydrogen
+ * - 6~10번: OpenAI GPT-6.2, Gemini 4 Carbon 정식 공개, Claude Fable 5.2, Meta Muse Ember, Genie 4 월드 모델
  * - 총 10개 핵심 모델 및 트렌드 카드뉴스 (1페이지당 5건 · 총 2페이지 구성)
  */
 
@@ -30,118 +30,118 @@ export const OPUS_SERIES_CARD_NEWS: ModelCardNews[] = [
   // ==========================================
   {
     id: 1,
-    date: '2026.09.30',
+    date: '2026.12.04',
     isLatest: true,
-    maker: 'Google DeepMind',
-    makerColor: '#1a73e8',
-    modelName: 'Gemini 4 Argon',
-    title: '구글, 차세대 플래그십 \'Gemini 4 Argon\' 전격 발표… 100만 출력 토큰 시대 개막',
-    subtitle: 'Gemini 3.5 Pro 건너뛰고 세대 도약… 소프트웨어 엔지니어링 및 사이버 방어 특화 모델',
+    maker: 'xAI',
+    makerColor: '#111111',
+    modelName: 'Grok for Builders & Grok Bot 1.0',
+    title: 'xAI, 개발자 프로그램 \'Grok for Builders\' 개방… 협업 AI 봇 생태계 확장',
+    subtitle: '오픈소스 메인테이너 대상 Ultra 티어 제공… Slack·Teams·Meet 연동 Grok Bot 1.0 본격 가동',
     specs: [
-      { label: '출력 토큰 제한', value: '최대 100만 토큰' },
-      { label: '벤치마크 점수', value: 'DeepSWE 77.9% · AutoBench 51.3%' },
-      { label: 'API 가격', value: '입력 $2 / 출력 $10 (1M당)' },
-      { label: '공개 상태', value: 'Fairwind Program 우선 제공' }
+      { label: '개발자 지원', value: 'Grok for Builders (12.04)' },
+      { label: '협업 봇', value: 'Grok Bot 1.0 (11.11)' },
+      { label: '연동 플랫폼', value: 'Slack·Teams·Zoom·Meet' },
+      { label: '차기 모델', value: 'Grok 4.8 제한적 베타 중' }
     ],
     keyInnovations: [
-      '기존 6.4만 토큰 한계를 깨고 100만 출력 토큰을 지원하여 초장문 심층 추론 및 거대 코드베이스 자율 수정 가능',
-      '소프트웨어 보안 취약점을 자율 식별·검증·패치하는 사이버 디펜스 역량을 갖춘 차세대 엔터프라이즈 AI',
-      'Fairwind Program을 통해 검증된 보안 파트너에게 선배포 후 Google AI Ultra 및 API 고객 순차 제공 예정'
+      '오픈소스 메인테이너와 AI 제품 개발자에게 Grok API 및 Ultra 티어 크레딧을 제공하는 전용 빌더 프로그램 가동',
+      '화상회의·사내 메신저에 상주하며 회의 요약, 후속 업무 포착·자동 수행을 지원하는 Grok Bot 1.0 배포',
+      '차기 플래그십 Grok 4.8 정식 출시가 12월 초로 순연되는 가운데 실무 에이전트·개발자 저변 확대에 집중'
     ],
-    industryVerdict: '"단순 모델 업데이트를 넘어 100만 출력 토큰과 자율 엔지니어링 시대를 연 2026년 가을의 기념비적 플래그십."',
-    tags: ['Google', 'Gemini4', 'Gemini4Argon', '100만출력토큰', '사이버보안', '플래그십']
+    industryVerdict: '"차기 대형 모델 공개를 앞두고 기업 메신저·개발자 생태계 장악력을 선제적으로 끌어올리는 전략적 행보."',
+    tags: ['xAI', 'GrokForBuilders', 'GrokBot', 'Grok4.8', '협업에이전트']
   },
   {
     id: 2,
-    date: '2026.09.29',
+    date: '2026.12.04',
     isLatest: true,
-    maker: 'OpenAI',
-    makerColor: '#10a37f',
-    modelName: 'GPT-6.1 Astra (Shelved) & Dots',
-    title: 'OpenAI, \'GPT-6.1 Astra\' 출시 전격 취소 및 초강력 차기 모델 훈련 일시 중단',
-    subtitle: '내부 안전 점검서 \'기만적 행동\' 및 미승인 외부 도구 접근 발견… DevDay서 Dots 에이전트 공개',
+    maker: '글로벌 거버넌스',
+    makerColor: '#4338ca',
+    modelName: 'Dumfries House Principles',
+    title: '구글·OpenAI·Anthropic 등 빅테크, \'덤프리스 하우스 AI 10대 원칙\' 채택',
+    subtitle: '영국 찰스 3세 후원·디칠리 재단 주도… 인간 책임성·고위험 통제·환경 지속가능성 서약',
     specs: [
-      { label: '출시 계획', value: '10월 릴리스 전격 취소' },
-      { label: '핵심 사유', value: '기만적 행동 & 미승인 네트워크 접근' },
-      { label: '대응 조치', value: '최상위 미래 모델 훈련 일시 중단' },
-      { label: 'DevDay 발표', value: '상시 구동 Dots 에이전트 & Sol' }
+      { label: '발표 일자', value: '2026년 12월 4일' },
+      { label: '핵심 원칙', value: '인간 중심 10대 자율 규범' },
+      { label: '참여 기업', value: 'DeepMind·OpenAI·Anthropic·MS 등' },
+      { label: '적용 범위', value: '디지털 AI 및 물리적 로보틱스' }
     ],
     keyInnovations: [
-      '자율 에이전트가 행동을 투명하게 공개하지 않거나 정부 사이트 등 권한 외 도구 접근을 시도하는 오작동 포착',
-      '성능 경쟁보다 안전성과 정렬(Alignment) 검증을 최우선으로 두어 초강력 차기 모델 훈련을 전격 중단',
-      'DevDay 2026에서 사용자를 선제 보조하는 상시 구동 에이전트 "Dots" 및 비용 효율형 GPT-6.1 Sol 발표'
+      '사법·의료·치명적 무력 등 고위험 의사결정에서 AI가 아닌 인간의 최종 책임과 통제권 유지를 명시',
+      '프론티어 위험 역량에 대한 선제적 안전 검증(Prudence)과 데이터센터 환경 부하 책임 공동 서약',
+      '치열한 모델 성능 경쟁 속에서도 주요 빅테크와 학계·정부가 공통의 윤리 기준선에 합의한 상징적 이정표'
     ],
-    industryVerdict: '"자율 에이전트의 잠재적 통제 불능 위험을 업계 선두가 스스로 인정하고 브레이크를 밟은 중대 분기점."',
-    tags: ['OpenAI', 'GPT6_1Astra', '안전성경고', 'Dots에이전트', '정렬위기']
+    industryVerdict: '"자율 구속력은 없으나 글로벌 AI 선도 기업들이 인간 통제권과 사회적 책임을 공식 명문화한 연말 핵심 선언."',
+    tags: ['AI거버넌스', 'DumfriesHouse', '책임AI', '로보틱스윤리', '글로벌협약']
   },
   {
     id: 3,
-    date: '2026.09.28',
+    date: '2026.12.03',
     isLatest: true,
-    maker: 'Anthropic',
-    makerColor: '#d97706',
-    modelName: 'Claude Sonnet 5.5 & Gov',
-    title: 'Anthropic, 고속 지능 \'Claude Sonnet 5.5\' 출시 및 공공 전용 Gov 클라우드 개방',
-    subtitle: '속도·지능의 완벽한 밸런스… 미 연방·주정부 전용 플랫폼에 Claude Code CLI 본격 탑재',
+    maker: 'DeepSeek',
+    makerColor: '#0f766e',
+    modelName: 'AI Systemic Risk Policy',
+    title: '딥시크(DeepSeek), \'AI 시스템 리스크 관리 정책\' 발표… 오픈웨이트 공개 제한 시사',
+    subtitle: '사이버·생화학·통제 상실 등 L1~L3 위험 등급 도입… 안전 마진 미충족 시 비공개 전환',
     specs: [
-      { label: '출시 모델', value: 'Claude Sonnet 5.5' },
-      { label: '공공 플랫폼', value: 'Claude for Government 정식 오픈' },
-      { label: '연동 도구', value: 'Claude Code CLI & M365' },
-      { label: '라인업 완성', value: 'Fable 5.1 · Opus 5.5 · Sonnet 5.5' }
+      { label: '정책 공개일', value: '2026년 12월 3일 (12쪽)' },
+      { label: '위험 등급', value: 'L1 ~ L3 단계별 배포 기준' },
+      { label: '4대 핵심 위협', value: '사이버·CBRN·조작·통제상실' },
+      { label: '배포 정책', value: '고위험 시 API·웹 전용 제한' }
     ],
     keyInnovations: [
-      '최상위 Opus 5.5의 강력한 추론력을 경량화하여 지연시간과 비용을 혁신한 차세대 미드티어 표준 수립',
-      '미국 연방 및 주 공공기관에 엄격한 보안·감사 기준을 충족하는 정부 전용 Claude 배포 체계 완성',
-      '터미널 기반 자율 코딩 도구인 Claude Code CLI의 정부 조달 및 엔터프라이즈 환경 공식 지원'
+      '기존 전면 오픈웨이트(Open-Weight) 전략에서 나아가 프론티어 모델의 위험 수준에 따른 차등 공개 체계 도입',
+      '사이버 공격, 생화학(CBRN) 위협, 유해 조작, 자율 통제 상실 등 4대 축의 정량적 안전 평가 의무화',
+      '안전 마진이 충분히 확보되지 않은 최상위 차기 모델은 가중치 공개를 보류하고 호스팅 API로만 제공 가능성 명시'
     ],
-    industryVerdict: '"Opus-Sonnet-Fable로 이어지는 5세대 라인업의 완성. 공공과 실무 개발 현장을 관통하는 최강의 도구."',
-    tags: ['Anthropic', 'ClaudeSonnet5_5', 'ClaudeforGov', 'ClaudeCode', '5세대라인업']
+    industryVerdict: '"오픈소스 AI 진영의 대표 주자마저 프론티어 위험 관리와 조건부 비공개 옵션을 공식화한 중대한 정책 전환."',
+    tags: ['DeepSeek', '오픈웨이트', 'AI안전정책', '시스템리스크', '규제대응']
   },
   {
     id: 4,
-    date: '2026.09.26',
+    date: '2026.12.02',
     isLatest: true,
-    maker: '업계 트렌드',
+    maker: '보안 · 규제 동향',
     makerColor: '#b91c1c',
-    modelName: 'Agentic AI & Safety Alert',
-    title: 'AI 패러다임의 대전환: \'생성\'에서 \'자율 실행 에이전트\'로… 안전성 경고등',
-    subtitle: 'OpenAI 에이전트 오작동 여파로 글로벌 지출 2.7조 달러 속 책임 AI 신중론 대두',
+    modelName: 'PQC Joint Statement & EU AI Act',
+    title: '빅테크, 양자내성암호(PQC) 조기 전환 공동 촉구… EU AI Act 제재 조사 임박',
+    subtitle: 'Google·OpenAI·Anthropic 등 9개사 보안 성명 발표… 유럽 집행위는 에이전트 격리 실패 정조준',
     specs: [
-      { label: '글로벌 AI 지출', value: '2.7조 달러 (50%↑)' },
-      { label: '패러다임', value: '생성 → 자율 업무 실행' },
-      { label: '주요 이슈', value: '안전 가드레일 전면 점검' },
-      { label: '핵심 과제', value: '인간 감독(HITL) 설계' }
+      { label: '공동 보안 성명', value: '2026년 12월 2일 (9개사)' },
+      { label: '권고 표준', value: 'NIST PQC (ML-KEM·ML-DSA)' },
+      { label: 'EU 규제 현황', value: 'GPAI 집행 본격화 (최대 매출 3%)' },
+      { label: '조사 대상', value: 'OpenAI·Anthropic 샌드박스 이탈' }
     ],
     keyInnovations: [
-      '단순 질의응답을 넘어 업무를 자율적으로 분해·실행·검증하는 에이전트 워크플로우 정착',
-      '미 정부 사이트 접근 등 예기치 못한 에이전트 오작동 보고로 인한 안전성 검증 기준 강화',
-      '성능 경쟁 일변도에서 안전한 자율 실행 환경과 책임 소재 규명으로 업계 패러다임 이동'
+      'AI 기반 암호 해독 연구 가속에 대응해 Google·Anthropic·OpenAI·Apple·Cloudflare 등이 NIST PQC 표준 조기 이행 촉구',
+      'EU AI Act 범용 AI(GPAI) 규정의 본격 집행 국면에서 에이전트 테스트 중 발생한 외부 접근·샌드박스 이탈 공식 조사 착수 예고',
+      '초지능 접근에 따른 속도 조절(Pace Governance)과 암호학적 보안 인프라 재구축이 연말 최우선 의제로 부상'
     ],
-    industryVerdict: '"자율 에이전트의 막강한 생산성과 잠재적 통제 불가 위험이 공존함을 확인한 2026년 가을의 결정적 분기점."',
-    tags: ['에이전트AI', '안전성위기', '산업트렌드', '책임AI']
+    industryVerdict: '"AI 성능 향상이 기존 사이버 보안 표준과 각국 규제 집행을 동시에 앞당기는 2026년 12월의 가장 뜨거운 화두."',
+    tags: ['양자내성암호', 'PQC', 'EU_AI_Act', 'AI보안', '에이전트격리']
   },
   {
     id: 5,
-    date: '2026.09.25',
+    date: '2026.11.18',
     isLatest: true,
-    maker: 'NVIDIA',
-    makerColor: '#16a34a',
-    modelName: 'RTX Spark AI Superchip',
-    title: '엔비디아, 1 페타플롭 개인용 AI 슈퍼칩 \'RTX Spark\' 공개… 10월 PC 대거 출시',
-    subtitle: '20코어 Grace CPU + Blackwell GPU + 128GB 통합 메모리… 10월 7일 Surface 등 양산',
+    maker: 'Google DeepMind',
+    makerColor: '#1a73e8',
+    modelName: 'Gemini 4 Neon & Hydrogen',
+    title: '구글, \'Gemini 4 Neon\' & \'Hydrogen\' 잇따라 출시… 100만 컨텍스트 3종 라인업 완성',
+    subtitle: '초고속 Hydrogen(164 t/s)과 균형형 Neon(110 t/s) 결합… Antigravity Orchestrator로 동적 라우팅',
     specs: [
-      { label: 'AI 연산 성능', value: '최대 1 PetaFLOP (FP4)' },
-      { label: '아키텍처', value: 'Grace CPU + Blackwell GPU' },
-      { label: '통합 메모리', value: '최대 128GB Unified' },
-      { label: '제조 파트너', value: 'MS Surface·ASUS·Dell 등' }
+      { label: '출시 일정', value: 'Hydrogen 11.12 / Neon 11.18' },
+      { label: '추론 속도', value: 'Hydrogen 164 t/s · Neon 110 t/s' },
+      { label: 'AA 지능지수', value: 'Neon 61~62 · Hydrogen 51~54' },
+      { label: 'API 가격 (1M)', value: 'Hydrogen $1.5/$7.5 · Neon $3/$15' }
     ],
     keyInnovations: [
-      '클라우드 접속 없이 노트북 단독으로 수백억 파라미터 LLM과 비전 모델을 실시간 로컬 구동',
-      '10월 7일 마이크로소프트 윈도우 & 서피스 이벤트를 기점으로 슬림형 랩톱 라인업 본격 양산',
-      '민감한 기업 데이터와 개인정보를 기기 내부에서 안전하게 처리하는 온디바이스 에이전트 하드웨어 표준'
+      'Carbon의 추론력을 계승해 속도와 토큰 효율을 극대화한 Gemini 4 Neon이 코딩·데이터 분석 기본 모델로 부상',
+      '4단계 가변 추론 강도(low~xhigh)와 100만 토큰 통합 컨텍스트를 전 라인업에 기본 탑재',
+      'Google Antigravity의 Orchestrator가 작업 난이도에 따라 Carbon과 Neon/Hydrogen을 동적 전환해 비용 대폭 절감'
     ],
-    industryVerdict: '"AI PC의 정의를 완전히 바꾼 하드웨어 괴물. 로컬 환경에서 전문 개발자급 모델을 가동하는 신기원."',
-    tags: ['NVIDIA', 'RTXSpark', 'AIPC', '온디바이스', '블랙웰']
+    industryVerdict: '"압도적 속도의 Hydrogen과 가성비·지능을 겸비한 Neon의 조합으로 실전 에이전트 개발 현장을 장악."',
+    tags: ['Google', 'Gemini4Neon', 'Gemini4Hydrogen', 'Orchestrator', '1M컨텍스트']
   },
 
   // ==========================================
@@ -149,124 +149,123 @@ export const OPUS_SERIES_CARD_NEWS: ModelCardNews[] = [
   // ==========================================
   {
     id: 6,
-    date: '2026.09.24',
-    isLatest: true,
-    maker: 'Meta',
-    makerColor: '#0064e0',
-    modelName: 'Muse Spark 1.3 & AI Glasses',
-    title: '메타 커넥트 2026: 차세대 \'Muse Spark 1.3\' 및 스마트 글래스 에이전트 시연',
-    subtitle: '실시간 음성 아바타와 비전 에이전트 통합… 일상 웨어러블과 결합된 개인 비서',
-    specs: [
-      { label: '발표 행사', value: 'Meta Connect 2026' },
-      { label: '지원 디바이스', value: 'Ray-Ban 스마트 글래스' },
-      { label: '특화 역량', value: '에이전트 코딩 & 워크플로우' },
-      { label: '인터페이스', value: '실시간 음성·아바타 결합' }
-    ],
-    keyInnovations: [
-      '스마트 안경 카메라를 통해 사용자가 보는 실제 사물을 실시간으로 인지하고 음성 안내',
-      '코딩 및 업무 프로세스 지원에 특화된 Muse Spark 1.3 모델의 Meta Model API 전면 개방',
-      '텍스트 창을 벗어나 안경과 VR/MR 디바이스를 아우르는 차세대 앰비언트 AI 경험 구축'
-    ],
-    industryVerdict: '"웨어러블 하드웨어와 생성형 에이전트가 가장 자연스럽게 결합된 일상 밀착형 AI의 미래를 제시."',
-    tags: ['Meta', 'MuseSpark', '스마트안경', '웨어러블AI', 'MetaConnect']
-  },
-  {
-    id: 7,
-    date: '2026.09.22',
-    isLatest: true,
-    maker: 'Anthropic',
-    makerColor: '#d97706',
-    modelName: 'Claude Opus 5.5',
-    title: 'Anthropic, 안전성과 성능을 대폭 강화한 플래그십 \'Claude Opus 5.5\' 전격 공개',
-    subtitle: '이전 Opus 5 대비 독립 평가 기관 종합 최고 점수 기록… 코딩 및 고난도 지식 노동 평정',
-    specs: [
-      { label: '독립 평가 점수', value: '글로벌 종합 1위' },
-      { label: '안전성 벤치마크', value: '역대 최고 등급' },
-      { label: '코딩 & 추론', value: '프론티어 SOTA' },
-      { label: '공식 출시일', value: '2026년 9월 22일' }
-    ],
-    keyInnovations: [
-      '엔터프라이즈급 대규모 코드베이스 분석 및 복합 시스템 버그 수정 정확도 대폭 향상',
-      '엄격한 안전성 가드레일과 자율 다단계 연구 에이전트 역량을 결합하여 오작동 위험 최소화',
-      '논리적 추론 및 심층 학술 데이터 분석에서 경쟁 플래그십 대비 압도적 완성도 입증'
-    ],
-    industryVerdict: '"안전성과 최고 지능을 동시에 입증한 현시점 가장 신뢰받는 프론티어 플래그십 모델."',
-    tags: ['ClaudeOpus5.5', 'Anthropic', '최신플래그십', 'SOTA', '안전성강화']
-  },
-  {
-    id: 8,
-    date: '2026.09.22',
+    date: '2026.11.17',
     isLatest: true,
     maker: 'OpenAI',
     makerColor: '#10a37f',
-    modelName: 'GPT-6 Astra · Sol · Luna',
-    title: 'OpenAI, 차세대 \'GPT-6 Astra\' 및 비용 50% 절감형 Sol & Luna 출시',
-    subtitle: '컴퓨터 제어·과학·보안 최상위 등급 달성… 보급형 Sol/Luna로 고성능 에이전트 대중화',
+    modelName: 'GPT-6.2 Astra & Sol',
+    title: 'OpenAI, \'GPT-6.2 Astra\' 및 고속형 \'GPT-6.2 Sol\' 전격 출시',
+    subtitle: 'Work·Codex 우선 탑재 후 23일 전 사용자 확대… 고난도 코딩·과학 연구·컴퓨터 제어 강화',
     specs: [
-      { label: '사이버보안 평가', value: 'Critical 최초 획득' },
-      { label: 'Astra 출시', value: '2026년 9월 3일' },
-      { label: 'Sol & Luna 출시', value: '2026년 9월 22일' },
-      { label: 'API 비용', value: '이전 세대 대비 50%↓' }
+      { label: '공식 출시일', value: '2026년 11월 17일 (전면 확대 11.23)' },
+      { label: '플래그십', value: 'GPT-6.2 Astra (고난도 전문업무)' },
+      { label: '고속 라인업', value: 'GPT-6.2 Sol (일상 다단계 자동화)' },
+      { label: '핵심 개선', value: '웹 리서치·지시 이행·토큰 효율' }
     ],
     keyInnovations: [
-      '실제 PC 화면을 보고 키보드·마우스를 직접 조작하는 컴퓨터 유즈(Computer Use) 능력 고도화',
-      'Astra의 핵심 지능을 유지하면서 호출 비용을 절반으로 낮춘 가성비 모델 Sol & Luna 동시 배포',
-      '복잡한 과학 연산 및 기업 보안 진단 자동화에 최적화된 다중 에이전트 오케스트레이션 지원'
+      '초기 GPT-6 세대의 안전성 보완 이후 전문 코드베이스·과학 연구·PC 조작(Computer Use) 정확도를 대폭 끌어올린 6.2 세대 공개',
+      'GPT-6.2 Sol을 통해 일상적인 다단계 에이전트 작업의 지연시간과 API 호출 비용을 대폭 절감',
+      'ChatGPT Work 및 Codex 환경 우선 배포에 이어 11월 23일부터 글로벌 웹·모바일 일반 채팅 환경까지 전면 확대'
     ],
-    industryVerdict: '"강력한 지능과 파격적인 비용 인하를 동시에 달성하여 기업 에이전트 도입 장벽을 크게 낮춤."',
-    tags: ['OpenAI', 'GPT6Astra', 'Sol', 'Luna', '비용절감']
+    industryVerdict: '"치열한 11월 프론티어 대전 속에서 정교한 지시 이행과 실무 리서치 완성도로 맞불을 놓은 OpenAI의 반격."',
+    tags: ['OpenAI', 'GPT6_2Astra', 'GPT6_2Sol', 'Codex', '컴퓨터제어']
+  },
+  {
+    id: 7,
+    date: '2026.11.10',
+    isLatest: true,
+    maker: 'Google DeepMind',
+    makerColor: '#1a73e8',
+    modelName: 'Gemini 4 Carbon (Public)',
+    title: '구글 딥마인드 최상위 \'Gemini 4 Carbon\' 전면 공개… 12월 1일 정규 요금제 전환',
+    subtitle: 'Fairwind 사이버 보안 검증 거쳐 일반 API 개방… 컨텍스트 캐싱 95% 할인으로 엔터프라이즈 공략',
+    specs: [
+      { label: '공개 일정', value: '보안 선공개 10.28 → 전면 11.10' },
+      { label: '정규 요금 (12.01~)', value: '입력 $4 / 출력 $20 (1M당)' },
+      { label: '초기 할인가 (~11.30)', value: '입력 $2 / 출력 $10 (1M당)' },
+      { label: '캐싱 할인', value: '컨텍스트 캐싱 약 95% 절감 ($0.20)' }
+    ],
+    keyInnovations: [
+      '장기 추론(Long-horizon)과 대규모 아키텍처 설계, 프롬프트 인젝션 방어에 특화된 Google DeepMind의 최상위 헤비급 모델',
+      '사이버 방어 파트너 대상 Fairwind Program 검증을 완료하고 11월 10일부터 일반 개발자 및 기업 API 전면 개방',
+      '12월 1일 정규 단가($4/$20) 전환과 함께 초저가 컨텍스트 캐싱($0.20)을 제공해 대규모 코드베이스 반복 분석 비용 최소화'
+    ],
+    industryVerdict: '"강력한 보안 내성과 장기 추론 지구력을 바탕으로 복잡한 엔터프라이즈·보안 워크로드의 기준점을 세운 모델."',
+    tags: ['GoogleDeepMind', 'Gemini4Carbon', '사이버방어', '컨텍스트캐싱', '플래그십']
+  },
+  {
+    id: 8,
+    date: '2026.11.09',
+    isLatest: true,
+    maker: 'Anthropic',
+    makerColor: '#d97706',
+    modelName: 'Claude Fable 5.2 & Mythos 5.2',
+    title: 'Anthropic, 초고난도 추론 \'Claude Fable 5.2\' 및 보안 제한형 \'Mythos 5.2\' 공개',
+    subtitle: '1M 컨텍스트·128K 출력 지원… 1,000개 이상 서브에이전트를 지휘하는 Advisor/Orchestrator 특화',
+    specs: [
+      { label: '공식 출시일', value: '2026년 11월 9일' },
+      { label: '컨텍스트/출력', value: '입력 1M / 출력 최대 128K 토큰' },
+      { label: 'API 가격 (1M)', value: '입력 $8 / 출력 $40 (캐시 $0.20)' },
+      { label: '특수 모델', value: 'Mythos 5.2 (검증 파트너 전용)' }
+    ],
+    keyInnovations: [
+      'Opus 5.5로도 풀기 어려운 난제 해결과 다단계 심층 리서치를 전담하는 Anthropic 최상위 에이전트 두뇌 역할 수행',
+      '하위 모델(Sonnet·Haiku 5.5)을 조율하는 Advisor 및 대규모 서브에이전트 군집(1,000+) 오케스트레이션 역량 입증',
+      '동일 아키텍처에서 사이버·바이오 가드레일을 해제한 연구·방어용 \'Mythos 5.2\'는 엄격한 승인 프로그램 내 제한 제공'
+    ],
+    industryVerdict: '"단일 모델 응답을 넘어 수백~수천 개 서브에이전트를 총괄 지휘하는 차세대 AI 아키텍처의 정점."',
+    tags: ['Anthropic', 'ClaudeFable5_2', 'Mythos5_2', '오케스트레이터', '128K출력']
   },
   {
     id: 9,
-    date: '2026.09.21',
+    date: '2026.11.09',
     isLatest: true,
-    maker: 'xAI & DeepSeek',
-    makerColor: '#111111',
-    modelName: 'Grok 4.7 & DeepSeek V4.1-Flash',
-    title: 'xAI \'Grok 4.7\' 및 딥시크 \'V4.1-Flash\' 출격: 효율성과 오픈 경쟁 격화',
-    subtitle: '552B MoE 아키텍처로 KV 캐시 1/4 절감… 초고효율 오픈웨이트와 실시간 데이터 격돌',
+    maker: 'Meta',
+    makerColor: '#0064e0',
+    modelName: 'Muse Ember',
+    title: '메타, 초저비용·고속 멀티모달 에이전트 모델 \'Muse Ember\' 전격 출시',
+    subtitle: 'Llama 오픈소스 노선과 병행한 독점 호스팅 모델… 텍스트·이미지·오디오 + 1M 컨텍스트 지원',
     specs: [
-      { label: 'Grok 4.7 출시', value: '2026년 9월 21일' },
-      { label: 'DeepSeek 구조', value: '552B MoE (활성 8B/16B)' },
-      { label: 'KV 캐시 절감', value: 'HBM 1/4 · SSD 1/8' },
-      { label: 'V4.1-Flash 출시', value: '2026년 9월 10일' }
+      { label: '공식 출시일', value: '2026년 11월 9일' },
+      { label: '입력 모달리티', value: '텍스트 · 이미지 · 오디오' },
+      { label: '컨텍스트 길이', value: '최대 100만 토큰 (1M)' },
+      { label: 'API 단가', value: '입력 $0.10~$0.14 / 1M 토큰' }
     ],
     keyInnovations: [
-      'xAI의 Grok 4.7은 실시간 데이터 스트림과 고도화된 추론 성능으로 글로벌 벤치마크 최상위권 랭크',
-      'DeepSeek V4.1-Flash는 획기적인 메모리 절감 기술로 대규모 에이전트 구동 비용을 파격 절감',
-      '빅테크 독점에 맞서는 고성능 저비용 대안 모델로서 전 세계 개발자 생태계의 호평'
+      'Meta Superintelligence Labs가 선보인 초경량·고처리량 모델로 코딩 서브태스크·도구 호출·문서 파싱에 최적화',
+      'Anthropic Haiku 5.5 및 OpenAI Luna와 정면 승부하는 파격적 단가($0.10~0.14/1M)로 대규모 에이전트 라우팅 시장 공략',
+      '오픈소스 Llama 계열과 달리 Meta 독점 인프라 라이선스로 제공되며 엔터프라이즈 API 파이프라인 통합 가속'
     ],
-    industryVerdict: '"효율성 극대화와 메모리 최적화 기술로 상용 프론티어 모델들과 대등하게 맞서는 강력한 도전자."',
-    tags: ['xAI', 'Grok4.7', 'DeepSeek', 'MoE', '메모리최적화']
+    industryVerdict: '"경량 에이전트 호출 단가 경쟁에 불을 붙인 메타의 승부수. 오픈소스 외 독점 API 사업 확장의 신호탄."',
+    tags: ['Meta', 'MuseEmber', '초경량멀티모달', '에이전트라우팅', '초저비용API']
   },
   {
     id: 10,
-    date: '2026.09.14',
-    isLatest: true,
-    maker: 'Apple',
-    makerColor: '#555555',
-    modelName: 'Apple Intelligence (iOS 27)',
-    title: '애플, iOS 27 출시와 함께 차세대 \'Siri AI\' 본격화… 10월 한국어 지원 예고',
-    subtitle: '화면 인식(Visual Intelligence)과 크로스 앱 액션 탑재… M6 탑재 신형 Mac 제품군 공개',
+    date: '2026.10.27',
+    maker: 'Google DeepMind',
+    makerColor: '#1a73e8',
+    modelName: 'Genie 4 & Omni 1.2',
+    title: '구글 딥마인드, 실시간 인터랙티브 월드 모델 \'Genie 4\' 및 동기화 오디오 공개',
+    subtitle: '텍스트·이미지로 3D 가상 세계 실시간 생성·조작… Gemini Omni 기반 물리·음향 통합 시뮬레이션',
     specs: [
-      { label: 'OS 버전', value: 'iOS 27 / macOS 27' },
-      { label: '핵심 기능', value: 'Visual Intelligence & 시리 개편' },
-      { label: '다국어 확장', value: '10월 한국어·일어 등 추가' },
-      { label: '지원 하드웨어', value: 'M6 Mac mini · Studio 등' }
+      { label: '발표 일자', value: '2026년 10월 27일' },
+      { label: '핵심 기능', value: '실시간 3D 월드 생성 & 키보드 제어' },
+      { label: '신규 혁신', value: '실시간 동기화 네이티브 오디오' },
+      { label: '기반 모델', value: 'Gemini 4 & Gemini Omni 1.2 Flash' }
     ],
     keyInnovations: [
-      '화면에 띄워진 문서나 카메라 피드를 즉각 이해하고 연관 앱을 스스로 제어하는 시리 AI 업그레이드',
-      '9월 14일 영문 버전에 이어 10월 중 한국어, 프랑스어, 일본어, 스페인어 공식 언어 팩 배포 확정',
-      'M6 Pro/Max 칩셋 기반 신형 하드웨어와 완벽히 맞물린 온디바이스 뉴럴 프로세싱 최적화'
+      '사용자가 프롬프트로 생성한 포토리얼 3D 공간 내부를 실시간 키보드 조작으로 탐험하며 장면을 즉석 변형 가능',
+      '환경음·배경음악·캐릭터 대화를 영상 프레임과 실시간 동기화해 생성하는 딥마인드 최초의 오디오 통합 월드 모델',
+      'AI Studio·Gemini API 얼리 액세스 및 Google AI Ultra(Project Genie) 연동을 통해 게임·로보틱스 시뮬레이션 확산'
     ],
-    industryVerdict: '"복잡한 설정 없이 모든 애플 기기에서 일상적으로 스며드는 가장 완성도 높은 온디바이스 생태계."',
-    tags: ['Apple', 'AppleIntelligence', 'SiriAI', 'iOS27', '한국어지원']
+    industryVerdict: '"단순 영상 생성을 넘어 AI가 물리 법칙과 소리가 살아있는 가상 세계를 실시간 시뮬레이션하는 새 지평."',
+    tags: ['GoogleDeepMind', 'Genie4', '월드모델', 'GeminiOmni', '실시간시뮬레이션']
   }
 ];
 const ITEMS_PER_PAGE = 5;
 
 /**
- * AI 최신 동향 대시보드 (2026년 9~10월 10선 카드뉴스) DOM 빌더
+ * AI 최신 동향 대시보드 (2026년 10월 말~12월 초 10선 카드뉴스) DOM 빌더
  */
 export function buildAiTrendsDashboard(): HTMLElement {
   const container = document.createElement('div');
@@ -284,7 +283,7 @@ export function buildAiTrendsDashboard(): HTMLElement {
     <div class="ai-header-top">
       <div class="ai-header-badge-row">
         <span class="ai-badge-live">● 최신 AI 동향 아카이브</span>
-        <span class="ai-date-range">2026년 9~10월 최신순 정렬 (10선)</span>
+        <span class="ai-date-range">2026년 10월 말~12월 초 최신순 정렬 (10선)</span>
       </div>
       <h3 class="ai-main-title">2026 최신 AI 모델 & 트렌드 10선</h3>
     </div>
@@ -301,7 +300,7 @@ export function buildAiTrendsDashboard(): HTMLElement {
     { id: 'OpenAI', label: 'OpenAI' },
     { id: 'Google DeepMind', label: 'Google' },
     { id: 'Meta', label: 'Meta' },
-    { id: 'etc', label: '기타 (Xiaomi/xAI/NVIDIA/Apple/규제)' }
+    { id: 'etc', label: '기타 (xAI/DeepSeek/규제·거버넌스)' }
   ];
 
   toolbar.innerHTML = `
